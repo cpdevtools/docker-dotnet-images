@@ -22,7 +22,8 @@ RUN curl --silent --location https://deb.nodesource.com/setup_${VERSION_NODEJS} 
 RUN apt-get install -y \
     nodejs
 
-RUN npm i -g yarn pnpm
+# pnpm 11 matches the packageManager the repos declare; plain `pnpm` is 12 now.
+RUN npm i -g yarn pnpm@11
 
 RUN  useradd --shell /bin/bash -u 1000 -o -c "" -m node
 USER 1000
